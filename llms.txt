@@ -1,0 +1,43 @@
+# AndyIPTest
+
+> 免费开源的 IP 与网络环境检测工具箱，支持公网 IP 查询、IPv4/IPv6 检测及 DNS/WebRTC 排查导航。
+
+- 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
+- 开源仓库：https://github.com/AIPMAndy/AndyIPTest
+- 在线地址：https://aipmandy.github.io/AndyIPTest/
+- 许可：MIT
+- 语言：中文（zh-CN）
+- 最近更新：2026-10-31
+
+## 这是什么
+
+AndyIPTest 是一个轻量的 IP 检测与网络工具工作台。需要确认当前网络出口、排查代理分流、核对 DNS / WebRTC，或者寻找专业工具时，无需记住十几个网站。
+26 个工具入口、6 类诊断场景。 基础信息由本站按需查询，深度测试通过链接前往独立的专业服务。
+
+## 主要页面
+
+- [AndyIPTest — IP 检测、DNS 泄漏、网络环境工具导航](https://aipmandy.github.io/AndyIPTest/)
+
+## 内容目录
+
+- 推荐的排查顺序
+- 本地运行
+- 项目结构
+- 隐私与使用边界
+- 参与贡献
+
+## 关键事实
+
+- 名称：AndyIPTest
+- 类型：中文开源项目
+- 许可：MIT
+- 语言：中文
+- 最近更新：2026-10-31
+- 仓库：https://github.com/AIPMAndy/AndyIPTest
+
+## 相关链接
+
+- [作者官网](https://metaver.vip/)
+- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [开源总目录](https://aipmandy.github.io/)
+- [机器可读摘要](https://aipmandy.github.io/AndyIPTest/llms.txt)
