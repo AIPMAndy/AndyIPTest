@@ -2,6 +2,14 @@
 const englishToolText = (() => {
   const key = 'AndyIPTest:language';
   const words = {
+  "咨询提纲 · 规划远程团队的 AI 协作": "Brief · Plan a remote AI workflow",
+  "如需 AI 工作流咨询，可先与 Andy 确认目标、交付和费用。使用本站无需咨询。": "For optional AI workflow consulting, agree on goals, deliverables and fees with Andy first. The site is free to use.",
+  "编辑咨询提纲": "Edit your brief",
+  "只在本页编辑。请勿填入密码、地址或内部资料。复制后可自行发给微信 AIPMAndy。": "Edited only on this page. Omit passwords, addresses and internal data. Copy and send it yourself to AIPMAndy on WeChat.",
+  "复制提纲": "Copy brief",
+  "查看咨询流程 ↗": "How consultations work ↗",
+  "链接只含工具分类，不含 IP、搜索词或收藏。": "Shares a category only. No IP, search or favorites.",
+  "复制分类链接": "Copy category link",
   "还没有收藏工具": "No saved tools yet",
   "查看全部工具，按工具名称旁的收藏按钮即可添加。收藏仅保存在当前浏览器中。": "Show all tools and choose Save beside a tool’s name. Favorites stay in this browser.","模糊结果":"Blur results","显示结果":"Show results",
   "微信": "WeChat",
@@ -310,6 +318,7 @@ const englishToolText = (() => {
     const en = document.documentElement.lang === 'en';
     try {
       await navigator.clipboard.writeText(text);
+      if (!contact) document.dispatchEvent(new Event('freekit:copied'));
       message.textContent = contact ? (en ? 'WeChat ID copied' : '已复制微信号 AIPMAndy') : (en ? 'Link copied' : '已复制链接');
       timer = setTimeout(() => message.replaceChildren(), 2400);
     } catch {
@@ -339,3 +348,99 @@ mask.addEventListener('click', () => {
   mask.setAttribute('aria-pressed', String(active));
   mask.textContent = active ? '显示结果' : '模糊结果';
 });
+
+// The six public directory categories are the full share allowlist.
+window.addEventListener('load', () => {
+  queueMicrotask(() => {
+    const keys = new Map([
+      ['IP 信息','info'], ['泄漏排查','leaks'], ['IP 信誉','reputation'],
+      ['浏览器隐私','privacy'], ['网络诊断','connection'], ['DNS 与路由','dns']
+    ]);
+    const filters = document.getElementById('category-filters');
+    const target = document.getElementById('share-category');
+    const buttons = () => [...filters.querySelectorAll('button[data-category]')];
+    const chosen = new URLSearchParams(location.search).get('group');
+    if (chosen) buttons().find(el => keys.get(el.dataset.category) === chosen)?.click();
+    function updateCategory() {
+      const list = buttons();
+      const current = list.findIndex(button => button.ariaPressed === 'true');
+      const shareable = keys.get(list[current]?.dataset.category);
+      const url = new URL(document.querySelector('[rel=canonical]').href);
+      if (shareable) url.searchParams.set('group',shareable);
+      url.hash = 'toolkit';
+      target.dataset.share = url.href;
+      target.textContent = shareable ? '复制分类链接' : '分享工具库';
+      const label = document.getElementById('collection-name');
+      label.textContent = (shareable ? list[current] : list[0])?.textContent || '全部工具';
+    }
+    const observer = new MutationObserver(updateCategory);
+    observer.observe(filters,{childList:true});
+    document.addEventListener('languagechange',updateCategory);
+    updateCategory();
+  });
+});
+
+// Only coarse, in-page actions. No requests, persistent identifiers or user text.
+(() => {
+  const form = document.getElementById('inquiry');
+  if (!form) return;
+  const lang = () => document.documentElement.lang === 'en';
+  const fromShare = new URLSearchParams(location.search).has('group');
+  const source = fromShare ? 'shared-link' : !document.referrer ? 'direct' :
+    document.referrer.startsWith(location.origin + '/') ? 'same-site' : 'referral';
+  function step(event) {
+    document.dispatchEvent(new CustomEvent('freekit:step', {
+      detail: { product: 'AndyIPTest', event, source, language: lang() ? 'en' : 'zh' }
+    }));
+  }
+  step('view');
+  let activated = false;
+  function activate(event) {
+    if (activated || !event.isTrusted || !event.target.closest('[data-category],[data-fav],#tool-search')) return;
+    if (event.type === 'click' && event.target.matches('input,select')) return;
+    if (event.target.matches('input,select') && !event.target.validity.valid) return;
+    activated = true;
+    step('activate');
+  }
+  document.addEventListener('click', activate);
+  document.addEventListener('submit', activate);
+  document.addEventListener('change', activate);
+  document.addEventListener('freekit:copied', () => step('share_copy'));
+  const draft = document.getElementById('brief-draft');
+  const note = document.getElementById('brief-status');
+  const contact = document.getElementById('consult-scope');
+  let edited = false;
+  draft.addEventListener('input', () => { edited = true; note.textContent = ''; });
+  const meta = [...document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')].map(el => [el,el.content]);
+  function translate() {
+    if (!edited) draft.value = lang()
+      ? 'AndyIPTest\n1. My role and stage\n2. Objective and deadline\n3. Current obstacle (e.g. a team needs a clear onboarding guide)\n4. Preferred support (one session or follow-up)'
+      : 'AndyIPTest\n1. 我的角色和阶段\n2. 目标和时间范围\n3. 卡点（例如团队使用 AI 工具时缺少一致的上手说明）\n4. 希望单次咨询还是分阶段陪跑';
+    note.textContent = '';
+    for (const [el, original] of meta) el.content = lang() ? 'Browse 26 tools by category or request an IP check. Shared categories exclude your IP, searches and favorites.' : original;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = document.title;
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.content = lang() ? 'en_US' : 'zh_CN';
+  }
+  translate();
+  document.addEventListener('languagechange', translate);
+  form.addEventListener('toggle', () => { if (form.open) step('brief_open'); });
+  contact.addEventListener('click', () => step('consult_info'));
+  document.getElementById('copy-brief').addEventListener('click', async () => {
+    if (!draft.value.trim()) {
+      note.textContent = lang() ? 'Add a goal before copying.' : '请先写下目标。';
+      draft.focus();
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(draft.value.trim());
+      note.textContent = lang() ? 'Copied. Nothing was sent.' : '提纲已复制，尚未发送。';
+      step('brief_copy');
+    } catch {
+      draft.focus();
+      draft.select();
+      note.textContent = lang() ? 'Copy the selected text manually.' : '请手动复制已选中的提纲。';
+    }
+  });
+})();

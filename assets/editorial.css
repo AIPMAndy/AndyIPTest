@@ -452,3 +452,26 @@ body.mask :is(.ip-value,.ip-meta,.metric-value,.stack-results strong,.lookup-res
   #query-panel .card-footnote{text-wrap:balance}
   #query-panel .status-top{gap:6px}
 }
+.directory-share{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;border-left:4px solid #df7948;background:color-mix(in srgb,currentColor 5%,transparent)}
+.directory-share small{font-size:14px;display:block;margin-top:3px;line-height:1.5}
+.directory-share b{font-size:16px}
+#share-category{min-height:44px;font-size:14px}
+#toolkit{scroll-margin-top:82px}
+[data-theme="dark"] .extra-test-card .overline{color:#b4cdf8}
+[data-theme="dark"] #stack-button,[data-theme="dark"] #tool-search{color:#f1f4fa;background:#202e33;border-color:#71878b}
+[data-theme="dark"] #tool-search::placeholder{color:#b8c7cf;opacity:1}
+#inquiry{--brief-accent:#91401b;--brief-bg:#fff2e8;margin:12px 0 16px;max-width:100%;min-width:0;border:0;padding:0;color:inherit;letter-spacing:normal;font:inherit;text-align:left;box-shadow:none;background:transparent}
+#inquiry>summary{font-family:inherit;font-size:14px;line-height:1.55;font-weight:600;padding:11px 4px;scroll-margin-block:142px;min-height:44px;list-style:revert;cursor:pointer;display:list-item;overflow-wrap:anywhere;text-wrap:pretty}
+#inquiry>summary::after{content:none}
+#inquiry>summary::marker{color:currentColor}
+#inquiry .brief-body{background:var(--brief-bg);color:#1b292b;padding:clamp(14px,2vw,22px);border-radius:12px;max-width:680px;border-left:4px solid var(--brief-accent)}
+#inquiry .brief-body p,#inquiry label,#inquiry #brief-status{font-size:14px;line-height:1.6;color:inherit;margin:0;max-width:100%;font-weight:400}
+#inquiry label{display:block;margin:14px 0 6px;font-weight:650}
+#inquiry textarea{font:inherit;font-size:16px;line-height:1.55;background:#fff;color:#1b292b;display:block;box-sizing:border-box;width:100%;min-width:0;border:1px solid #778782;padding:10px 12px;border-radius:7px;resize:vertical;margin:0 0 10px;min-height:12em;scroll-margin-block:142px}
+#inquiry .brief-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:14px}
+#inquiry .brief-actions :is(a,button){font:inherit;font-weight:600;font-size:14px;line-height:1.4;display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+#inquiry .brief-actions a{color:var(--brief-accent);text-decoration:underline;text-underline-offset:3px}
+#inquiry .brief-actions button{border:0;background:var(--brief-accent);color:white;padding:9px 14px;border-radius:8px}
+#inquiry #brief-status:not(:empty){margin-top:8px}
+#inquiry .brief-body :focus-visible{outline:3px solid #135d9b;outline-offset:3px}
+@media print{#inquiry{display:none}}

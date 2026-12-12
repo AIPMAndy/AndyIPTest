@@ -120,9 +120,26 @@
     <section class="section shell" id="toolkit" aria-labelledby="tools-title">
       <div class="section-intro tools-intro"><div><div class="kicker"><span class="index-tag">02</span> THE TOOL DIRECTORY</div><h2 id="tools-title">26 个工具，按用途找。</h2><p>精选原站直达链接。分类、搜索、收藏，按自己的诊断场景快速打开。</p></div><div class="count-indicator"><span id="visible-tool-count">—</span> <small>TOOLS FOUND</small></div></div>
       <div class="toolbar"><div class="filter-row" id="category-filters" role="group" aria-label="筛选检测类别"><button type="button" class="filter-chip active" data-category="all" aria-pressed="true">全部工具</button></div><div class="search-wrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="tool-search" type="search" placeholder="搜索工具、用途..." aria-label="搜索工具"><span class="keycap">/</span></div></div>
+      <div class="directory-share">
+        <div><b id="collection-name">全部工具</b><small>链接只含工具分类，不含 IP、搜索词或收藏。</small></div>
+        <button class="share-link" id="share-category" data-share="https://aipmandy.github.io/AndyIPTest/#toolkit">分享工具库</button>
+      </div><details id="inquiry">
+  <summary>咨询提纲 · 规划远程团队的 AI 协作</summary>
+  <div class="brief-body">
+    <p>如需 AI 工作流咨询，可先与 Andy 确认目标、交付和费用。使用本站无需咨询。</p>
+    <label for="brief-draft">编辑咨询提纲</label>
+    <textarea id="brief-draft" rows="6" maxlength="900" autocomplete="off" spellcheck="false" aria-describedby="brief-note"></textarea>
+    <p id="brief-note">只在本页编辑。请勿填入密码、地址或内部资料。复制后可自行发给微信 AIPMAndy。</p>
+    <div class="brief-actions">
+      <button type="button" id="copy-brief">复制提纲</button>
+      <a id="consult-scope" href="https://www.a6no1.cn/contact" target="_blank" rel="noopener noreferrer">查看咨询流程 ↗</a>
+    </div>
+    <div id="brief-status" role="status"></div>
+  </div>
+</details>
       <div class="tools-grid" id="tools-grid" aria-live="polite"></div>
       <div class="empty-state" id="empty-state" role="status" hidden><strong>没找到对应工具</strong><p>换个关键词，或者清空筛选条件。</p><button type="button" id="reset-filters">查看全部工具</button></div>
-      <div class="directory-footer"><button class="share-link" data-share="https://aipmandy.github.io/AndyIPTest/#toolkit">分享工具库</button><span>链接跳转至独立第三方网站，隐私策略及服务可用性以各站为准。</span><span>CURATED, NOT AFFILIATED.</span></div>
+      <div class="directory-footer"><span>链接跳转至独立第三方网站，隐私策略及服务可用性以各站为准。</span><span>CURATED, NOT AFFILIATED.</span></div>
     </section>
 
     <section class="section shell workflow-section" id="workflow" aria-labelledby="workflow-title">
