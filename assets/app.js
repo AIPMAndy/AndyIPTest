@@ -112,24 +112,34 @@ function toolCard(tool) {
     <div class="tool-head">
       <div class="tool-identity"><h3 class="tool-title">${escapeHtml(tool.name)}</h3><div class="tool-domain">${escapeHtml(tool.domain)}</div></div>
       <button class="fav-btn ${isFavorite ? 'active' : ''}" type="button" data-fav="${escapeHtml(tool.id)}"
-        aria-label="${action} ${escapeHtml(tool.name)}" aria-pressed="${isFavorite}" title="${action}">${isFavorite ? '已收藏' : '收藏'}</button>
+        aria-label="${isFavorite ? '已收藏，取消收藏' : '收藏'} ${escapeHtml(tool.name)}" aria-pressed="${isFavorite}" title="${action}">${isFavorite ? '已收藏' : '收藏'}</button>
     </div>
     <p class="tool-desc">${escapeHtml(tool.desc)}</p>
     <div class="tool-bottom"><span class="tool-tag">${escapeHtml(tool.tag)}</span>
     <a class="tool-go" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"
-      href="${escapeHtml(tool.url)}" aria-label="打开 ${escapeHtml(tool.name)} 的官方网站">打开网站</a></div>
+      href="${escapeHtml(tool.url)}" aria-label="打开网站 · ${escapeHtml(tool.name)}">打开网站</a></div>
   </article>`;
 }
 
 function renderTools(focusFavorite = '') {
   const matching = TOOLS.filter(tool =>
     (category === 'all' || category === tool.category || (category === 'favorites' && favorites.has(tool.id))) &&
-    `${tool.name} ${tool.desc} ${tool.domain} ${tool.category} ${tool.tag}`.toLowerCase().includes(searchTerm)
+    [tool.name, tool.domain, tool.desc, tool.category, tool.tag,
+     ...[tool.desc, tool.category, tool.tag].map(englishToolText)]
+      .join(' ').toLowerCase().includes(searchTerm)
   );
   const grid = $('tools-grid');
   grid.innerHTML = matching.map(toolCard).join('');
   $('visible-tool-count').textContent = String(matching.length).padStart(2, '0');
-  $('empty-state').hidden = matching.length > 0;
+  const empty = $('empty-state');
+  empty.hidden = matching.length > 0;
+  if (!matching.length) {
+    const noFavorites = category === 'favorites' && !favorites.size;
+    empty.querySelector('strong').textContent = noFavorites ? '还没有收藏工具' : '没找到对应工具';
+    empty.querySelector('p').textContent = noFavorites
+      ? '查看全部工具，按工具名称旁的收藏按钮即可添加。收藏仅保存在当前浏览器中。'
+      : '换个关键词，或者清空筛选条件。';
+  }
   if (focusFavorite) {
     const target = Array.from(grid.querySelectorAll('[data-fav]'))
       .find(button => button.dataset.fav === focusFavorite);

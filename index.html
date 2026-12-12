@@ -24,12 +24,15 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/editorial.css">
   <title>AndyIPTest — IP 检测、DNS 泄漏、网络环境工具导航</title>
-  <script defer src="assets/app.js"></script>
+  <script defer src="assets/interface.js" blocking="render"></script>
+  <script defer src="assets/app.js" blocking="render"></script>
 <meta property="og:url" content="https://aipmandy.github.io/AndyIPTest/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/AndyIPTest/#website","name":"AndyIPTest — IP 检测、DNS 泄漏、网络环境工具导航","url":"https://aipmandy.github.io/AndyIPTest/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/AndyIPTest/#webpage","name":"AndyIPTest — IP 检测、DNS 泄漏、网络环境工具导航","url":"https://aipmandy.github.io/AndyIPTest/","description":"AndyIPTest：开源的 IP 与网络环境检测导航。查询公网 IP、ASN、运营商和浏览器信息，快速进入 DNS 泄漏、WebRTC、IP 信誉、指纹、IPv6、全球网络测试工具。","inLanguage":"zh-CN","isPartOf":{"@id":"https://aipmandy.github.io/AndyIPTest/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/AndyIPTest/llms.txt" title="llms.txt">
+<meta property="og:image:alt" content="AndyIPTest · 公网 IP 查询和浏览器环境">
+<meta name="twitter:image" content="https://aipmandy.github.io/AndyIPTest/preview.png">
 </head>
 <body>
 
-  <header class="site-header" id="top">
+  <a class="jump" href="#overview">跳到查询</a><header class="site-header" id="top">
     <nav class="nav shell" aria-label="主导航">
       <a href="#top" class="wordmark" aria-label="AndyIPTest 首页">
         <span>Andy<span class="wordmark-light">IPTest</span></span>
@@ -39,7 +42,7 @@
         <a href="#toolkit">工具库</a>
         <a href="#workflow">检测流程</a>
       </div>
-      <div class="nav-actions">
+      <div class="nav-actions"><button id="language" type="button" lang="en" aria-label="EN · Switch to English">EN</button>
         <button id="theme-toggle" class="icon-btn" type="button" title="切换深浅色模式" aria-label="切换到深色模式"><span id="theme-icon">深色</span></button>
         <a class="nav-github" href="https://github.com/AIPMAndy/AndyIPTest" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看开源代码">
           <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.63c.55.1.76-.24.76-.53v-1.88c-3.09.67-3.75-1.31-3.75-1.31-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.47-.28-5.07-1.23-5.07-5.49 0-1.21.43-2.2 1.14-2.98-.12-.28-.5-1.41.1-2.94 0 0 .93-.3 3.05 1.14a10.65 10.65 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.13 1.77 1.13 2.98 0 4.27-2.6 5.2-5.08 5.48.4.35.75 1.03.75 2.08V22c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
@@ -50,46 +53,24 @@
   </header>
 
   <main>
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-eyebrow"><span>INDEPENDENT NETWORK TOOLS</span><span class="eyebrow-rule"></span><span>EST. 2026</span></div>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="hero-pill">开源 · 免费 · 无需注册</div>
-          <h1 id="hero-title">把网络<br><span>看清楚。</span></h1>
-          <p class="hero-subtitle">公网 IP、DNS 泄漏、WebRTC、浏览器环境。<br class="desktop-break">从快速检测到深入排查，所有入口都在这里。</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#overview">检测我的 IP</a>
-            <a class="btn btn-secondary" href="#toolkit">浏览工具库</a>
-          </div>
-          <div class="hero-proof"><p><strong id="hero-tool-count">—</strong> 款精选工具 <span class="mid-dot">·</span> <strong id="hero-category-count">—</strong> 类诊断场景</p></div>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-radiance"></div>
-          <div class="art-disc"><div class="art-disc-inner"></div><div class="art-disc-glint"></div><div class="art-disc-axis"></div></div>
-          <div class="visual-eyebrow">ANDY / NETWORK STUDIO <span>— 001</span></div>
-          <div class="visual-panel">
-            <div class="visual-panel-top"><span>CONNECTION PROFILE</span></div>
-            <div class="visual-panel-title">Understand your connection.</div>
-            <div class="visual-panel-lines"><div><span>01</span><strong>IP Address</strong><em>YOUR EXIT</em></div><div><span>02</span><strong>DNS &amp; WebRTC</strong><em>LEAK TEST</em></div><div><span>03</span><strong>Browser Signals</strong><em>LOCAL ONLY</em></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-divider"><span>OBSERVE. UNDERSTAND. VERIFY.</span><span>向下探索</span></div>
-    </section>
-
-    <section class="capability-strip shell" aria-label="四类核心检测能力">
-      <a href="#overview" class="capability"><span class="cap-icon">01 /</span><strong>公网 IP</strong><small>地址、归属地、运营商、IPv4/IPv6</small></a>
-      <a href="#toolkit" class="capability"><span class="cap-icon">02 /</span><strong>泄漏排查</strong><small>DNS、WebRTC、代理出口核对</small></a>
-      <a href="#quick-check" class="capability"><span class="cap-icon">03 /</span><strong>浏览器环境</strong><small>平台、时区、语言与基础信号</small></a>
-      <a href="#workflow" class="capability"><span class="cap-icon">04 /</span><strong>网络诊断</strong><small>风险资料、路由与排障路径</small></a>
-    </section>
-
     <section class="section shell" id="overview" aria-labelledby="overview-title">
-      <div class="section-intro"><div><div class="kicker"><span class="index-tag">01</span> YOUR CONNECTION</div><h2 id="overview-title">你的公网 IP，现在是什么？</h2><p>点击检测后，浏览器才会请求第三方查询服务。不同域名可能走不同分流规则，建议交叉验证。</p></div><span class="section-aside">REAL-TIME · ON DEMAND</span></div>
+      <div class="intro"><div>
+        <div class="micro" id="hero-title">ANDY / IP TEST &nbsp; · &nbsp; ON DEMAND</div>
+        <h1 id="overview-title">公网 IP 与浏览器环境</h1></div>
+        <a class="directory" href="#toolkit"><b id="hero-tool-count">26</b> <span>个工具</span> <i>/</i> <b id="hero-category-count">6</b> <span>类用途</span> ↘</a>
+      </div>
+      <nav class="shortcuts" aria-label="常用入口">
+        <a href="#quick-check">只看本机信息</a>
+        <a href="#dualstack-title">查看双栈</a>
+        <a href="#lookup-title">查询指定地址</a>
+        <a href="#toolkit" id="saved">收藏的工具</a><button type="button" id="mask" aria-pressed="false">模糊结果</button>
+      </nav>
       <div class="overview-layout">
-        <div class="glass main-status-card">
+        <div class="glass main-status-card" id="query-panel">
           <div class="status-top"><div class="eyebrow">本次请求的公网 IP</div><span class="outlined-tag" id="ip-family">等待检测</span></div>
-          <div class="ip-label">PUBLIC IP ADDRESS</div>
+          <svg class="routing" viewBox="0 0 194 78" fill="none" aria-hidden="true">
+<g stroke="#FF9463" stroke-width="1.4"><path d="M8 18h48q22 0 32 19t32 19h67"/><path d="M8 60h48q22 0 32-19t32-19h67" stroke-dasharray="4 4"/><circle cx="8" cy="18" r="5"/><circle cx="8" cy="60" r="5"/><circle cx="184" cy="22" r="5"/><circle cx="184" cy="56" r="5"/></g>
+</svg><div class="ip-label">PUBLIC IP ADDRESS</div>
           <div class="ip-value" id="ip-value" aria-live="polite">未检测</div>
           <div class="ip-meta" id="ip-detail" aria-live="polite">当前尚未发起检测</div>
           <div class="status-bottom"><button class="btn btn-primary scan-btn" type="button" id="scan-button"><span id="scan-label">检测我的公网 IP</span></button><button class="round-action" id="copy-ip" disabled title="复制当前 IP" aria-label="复制当前 IP"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div>
@@ -140,8 +121,8 @@
       <div class="section-intro tools-intro"><div><div class="kicker"><span class="index-tag">02</span> THE TOOL DIRECTORY</div><h2 id="tools-title">26 个工具，按用途找。</h2><p>精选原站直达链接。分类、搜索、收藏，按自己的诊断场景快速打开。</p></div><div class="count-indicator"><span id="visible-tool-count">—</span> <small>TOOLS FOUND</small></div></div>
       <div class="toolbar"><div class="filter-row" id="category-filters" role="group" aria-label="筛选检测类别"><button type="button" class="filter-chip active" data-category="all" aria-pressed="true">全部工具</button></div><div class="search-wrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="tool-search" type="search" placeholder="搜索工具、用途..." aria-label="搜索工具"><span class="keycap">/</span></div></div>
       <div class="tools-grid" id="tools-grid" aria-live="polite"></div>
-      <div class="empty-state" id="empty-state" hidden><strong>没找到对应工具</strong><p>换个关键词，或者清空筛选条件。</p><button type="button" id="reset-filters">查看全部工具</button></div>
-      <div class="directory-footer"><span>链接跳转至独立第三方网站，隐私策略及服务可用性以各站为准。</span><span>CURATED, NOT AFFILIATED.</span></div>
+      <div class="empty-state" id="empty-state" role="status" hidden><strong>没找到对应工具</strong><p>换个关键词，或者清空筛选条件。</p><button type="button" id="reset-filters">查看全部工具</button></div>
+      <div class="directory-footer"><button class="share-link" data-share="https://aipmandy.github.io/AndyIPTest/#toolkit">分享工具库</button><span>链接跳转至独立第三方网站，隐私策略及服务可用性以各站为准。</span><span>CURATED, NOT AFFILIATED.</span></div>
     </section>
 
     <section class="section shell workflow-section" id="workflow" aria-labelledby="workflow-title">
@@ -162,7 +143,7 @@
 
     <section class="shell outro-section"><div class="outro-glow" aria-hidden="true"></div><div><div class="kicker">OPEN SOURCE, OPEN KNOWLEDGE</div><h2>让好工具，真正解决问题。</h2><p>AndyIPTest 免费开源。欢迎 Star、提出问题，或者一起把检测体验做得更好。</p></div><div class="outro-actions"><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://github.com/AIPMAndy/AndyIPTest">GitHub 开源仓库</a><a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://github.com/AIPMAndy/AndyIPTest/issues/new">反馈 / 推荐工具</a></div></section>
   </main>
-  <footer class="site-footer shell"><div class="footer-top"><div><div class="footer-brand">Andy<span>IPTest</span></div><p>看清网络环境，再解决网络问题。</p></div><div class="footer-links"><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">AI 酋长 Andy · 官网</a><a href="https://github.com/AIPMAndy" target="_blank" rel="noopener noreferrer">GitHub · AIPMAndy</a><a href="https://github.com/AIPMAndy/AndyIPTest/issues" target="_blank" rel="noopener noreferrer">提交建议</a></div></div><div class="footer-bottom"><span>© 2026 AndyIPTest · AI 酋长 Andy · MIT License</span><span>数据来自独立第三方 · 本站不提供风险担保</span></div></footer>
+  <footer class="site-footer shell"><div class="footer-top"><div><div class="footer-brand">Andy<span>IPTest</span></div><p>看清网络环境，再解决网络问题。</p></div><div class="footer-links"><span class="idcopy"><span>微信 <b id="contact-id">AIPMAndy</b></span> <button type="button" data-andy aria-label="复制微信号 AIPMAndy">复制</button></span><a href="https://www.a6no1.cn/">公司官网</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网</a><a href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy</a><a href="https://github.com/AIPMAndy" target="_blank" rel="noopener noreferrer">GitHub · AIPMAndy</a><a href="https://github.com/AIPMAndy/AndyIPTest/issues" target="_blank" rel="noopener noreferrer">提交建议</a></div></div><div class="footer-bottom"><span>© 2026 AndyIPTest · AI 酋长 Andy · MIT License</span><span>数据来自独立第三方 · 本站不提供风险担保</span></div></footer>
   <noscript><div class="noscript-note">JavaScript 已关闭：网站中的外部诊断工具入口仍可通过上面的静态排障链接打开，动态工具目录与 IP 查询需要启用 JavaScript。</div></noscript>
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
