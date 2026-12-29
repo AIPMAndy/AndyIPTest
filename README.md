@@ -125,5 +125,9 @@ node tests/verify.mjs
 
 <p align="center">
   <strong>AndyIPTest</strong><br/>
-  <sub>Built by <a href="https://github.com/AIPMAndy">AIPMAndy</a> · <a href="https://metaver.vip/">AI 酋长 Andy</a> · <a href="LICENSE">MIT License</a></sub>
+  <sub>Built by <a href="https://github.com/AIPMAndy">AIPMAndy</a> · <a href="https://metaver.vip/">AI酋长Andy</a> · <a href="LICENSE">MIT License</a></sub>
 </p>
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
