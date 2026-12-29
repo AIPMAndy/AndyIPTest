@@ -475,3 +475,9 @@ body.mask :is(.ip-value,.ip-meta,.metric-value,.stack-results strong,.lookup-res
 #inquiry #brief-status:not(:empty){margin-top:8px}
 #inquiry .brief-body :focus-visible{outline:3px solid #135d9b;outline-offset:3px}
 @media print{#inquiry{display:none}}
+
+#share-privacy {margin-top:24px;border-top:1px solid var(--line2);padding-top:20px;scroll-margin-top:100px;overflow-wrap:anywhere;text-align:start}
+#share-privacy h2 {font-size:1.14rem;line-height:1.42;letter-spacing:normal;margin:0 0 6px}
+#share-privacy p {color:inherit;max-width:78ch;font-size:.94rem;line-height:1.65;margin:4px 0}
+#share-privacy .reading-links {display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+#share-privacy a {display:inline-flex;align-items:center;min-height:40px;font-size:.9rem;color:var(--blue);text-decoration:underline;text-underline-offset:4px}

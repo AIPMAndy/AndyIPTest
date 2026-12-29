@@ -2,6 +2,13 @@
 const englishToolText = (() => {
   const key = 'AndyIPTest:language';
   const words = {
+    "只想分享浏览器隐私工具，必须先查 IP 吗？": "Can I share the browser privacy list without an IP lookup?",
+    "无需查询。选择「浏览器隐私」即可看到 BrowserLeaks、Pixelscan、AmIUnique 和 Cover Your Tracks 四个入口。": "No lookup is needed. Browser privacy lists BrowserLeaks, Pixelscan, AmIUnique and Cover Your Tracks.",
+    "分类链接只包含分类名，省略 IP、搜索词和收藏。打开外部工具将访问第三方网站。": "The category link omits IP addresses, searches and saved tools. Following a tool link visits a third-party site.",
+    "只核对目录名称即可，无需启动检测或打开第三方网站。": "Stop after checking the list. No tests or third-party visits are needed.",
+    "只看浏览器隐私目录": "View the privacy list",
+    "AI 导读": "AI guide",
+    "示例 JSON": "Example JSON",
   "咨询提纲 · 规划远程团队的 AI 协作": "Brief · Plan a remote AI workflow",
   "如需 AI 工作流咨询，可先与 Andy 确认目标、交付和费用。使用本站无需咨询。": "For optional AI workflow consulting, agree on goals, deliverables and fees with Andy first. The site is free to use.",
   "编辑咨询提纲": "Edit your brief",
